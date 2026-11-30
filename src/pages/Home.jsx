@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import Hero from "../components/Hero";
 import Navbar from "../components/Navbar";
+import AuthModal from "../components/AuthModal";
 
 const categories = ["All items", "Books", "Electronics", "Home & living", "Clothing", "Sports"];
 
@@ -37,6 +38,7 @@ function ProductCard({ product }) {
 function Home() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All items");
+  const [authMode, setAuthMode] = useState(null);
   const filteredProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     return products.filter((product) => {
@@ -52,7 +54,7 @@ function Home() {
 
   return (
     <div className="app">
-      <Navbar searchQuery={searchQuery} onSearchChange={setSearchQuery} onSearch={focusListings} />
+      <Navbar searchQuery={searchQuery} onSearchChange={setSearchQuery} onSearch={focusListings} onOpenAuth={setAuthMode} />
       <main>
         <div className="page-shell">
           <Hero />
@@ -119,6 +121,18 @@ function Home() {
         <p>Your campus. Your community.</p>
         <span>© {new Date().getFullYear()} UniKoyo</span>
       </footer>
+      {authMode && (
+  <AuthModal
+    initialMode={authMode}
+    onClose={() => setAuthMode(null)}
+    onSubmit={(formData) => {
+      console.log("Auth form submitted", formData);
+    }}
+    onGoogleSignIn={() => {
+      // Connect this to your Google authentication provider.
+    }}
+  />
+)}
     </div>
   );
 }
